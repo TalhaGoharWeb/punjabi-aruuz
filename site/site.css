@@ -2,12 +2,42 @@
    Urdu font is self-hosted Nafees Nastaleeq (CRULP, redistribution permitted),
    so it loads the same on every phone/browser instead of depending on
    whatever Nastaliq the device happens to have. */
+/* Jameel Noori Nastaleeq: primary font, bundled on the site owner's
+   stated licence (28 Dec 2026, scoped to this site; see SOURCES.md).
+   local() first so devices with Jameel installed skip the download;
+   subset woff2 (used letters + Urdu alphabet) otherwise. Note: Jameel
+   itself also lacks ݨ (U+0768, cmap-checked 28 Dec 2026), so the Noto
+   subset fallback face under "Nafees Nastaleeq" below is still what
+   fixes سجّݨ ہُݨ بچݨا; Nafees stays next in the stack. */
+@font-face {
+  font-family: "Jameel Noori Nastaleeq";
+  src: local("Jameel Noori Nastaleeq"), local("JameelNooriNastaleeq"),
+       url("fonts/JameelNooriNastaleeq.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
 @font-face {
   font-family: "Nafees Nastaleeq";
   src: url("fonts/NafeesNastaleeq.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
+}
+/* Nafees Nastaleeq has no glyph for Punjabi ݨ (U+0768) and 134 other
+   Arabic-block letters (Saraiki ڳ ٻ ڄ ڏ, Arabic ه ي ك ة, Arabic-Indic
+   digits...), so words like سجّݨ ہُݨ بچݨا broke on phones. This second
+   face, same family name, is a subset of Noto Nastaliq Urdu (SIL OFL 1.1)
+   covering ONLY the codepoints Nafees lacks; unicode-range makes the
+   browser download it only when such a letter is on the page, and every
+   other letter stays Nafees. See SOURCES.md. */
+@font-face {
+  font-family: "Nafees Nastaleeq";
+  src: url("fonts/NotoNastaliqUrdu-Fallback.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0604, U+0609-060B, U+061C, U+061E, U+0620, U+0625, U+0629, U+063B-0640, U+0643, U+0647, U+0649-064A, U+0655, U+0659, U+065D-0669, U+066D-066F, U+0671-0673, U+067A-067D, U+067F-0681, U+0683-0685, U+0687, U+0689-068F, U+0693, U+0696, U+0699-069A, U+069E, U+06A1, U+06A4, U+06A6, U+06AB, U+06B0-06B1, U+06B3, U+06B7, U+06BB-06BC, U+06C0, U+06C4, U+06C6-06C7, U+06CA, U+06CD, U+06D0, U+06D5, U+06DD-06DE, U+06E0-06E1, U+06E9, U+06EE-06EF, U+06FF, U+0759, U+075C, U+0763, U+0767-077D, U+FBB2-FBC1, U+FD3E-FD3F, U+FDF4, U+FDFC;
 }
 :root {
   --bg: #faf7f1;
@@ -61,7 +91,8 @@ body {
   padding: 14px 14px 28px;
   background: var(--bg);
   color: var(--text);
-  font-family: "Nafees Nastaleeq", "Noto Nastaliq Urdu", "Gulzar",
+  font-family: "Jameel Noori Nastaleeq", "Nafees Nastaleeq",
+    "Noto Nastaliq Urdu", "Gulzar",
     "Urdu Typesetting", serif;
   font-size: 17px;
   line-height: 2;
