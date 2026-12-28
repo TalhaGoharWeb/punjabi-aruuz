@@ -44,7 +44,38 @@
 
   function isGCons(ch) { return Object.prototype.hasOwnProperty.call(G_CONS, ch); }
 
+  /* Known names/words where Gurmukhi loses ح/ط/ع distinctions;
+   * restore the standard Shahmukhi spelling (labelled list). */
+  var G_OVERRIDES = {
+    'ਮੁਹੰਮਦ': 'محمد', 'ਮੁਹੱਮਦ': 'محمد', 'ਤਲਹਹ': 'طلحہ',
+    'ਤਲਹਾ': 'طلحہ', 'ਗੋਹਰ': 'گوہر', 'ਅਹਿਮਦ': 'احمد',
+    'ਰਹਿਮਾਨ': 'رحمان', 'ਮਹਿਮੂਦ': 'محمود', 'ਹਸਨ': 'حسن',
+    'ਹੁਸੈਨ': 'حسین', 'ਅਲੀ': 'علی', 'ਉਮਰ': 'عمر',
+    'ਉਸਮਾਨ': 'عثمان', 'ਫ਼ਾਤਿਮਾ': 'فاطمہ', 'ਆਇਸ਼ਾ': 'عائشہ',
+    'ਖ਼ਦੀਜਾ': 'خدیجہ', 'ਮਰੀਅਮ': 'مریم', 'ਯੂਸਫ਼': 'یوسف',
+    'ਇਬਰਾਹੀਮ': 'ابراہیم', 'ਇਸਮਾਈਲ': 'اسماعیل', 'ਮੂਸਾ': 'موسیٰ',
+    'ਈਸਾ': 'عیسیٰ', 'ਤਾਹਿਰ': 'طاہر', 'ਤਾਰਿਕ਼': 'طارق',
+    'ਸਾਲਿਹ': 'صالح', 'ਖ਼ਾਲਿਦ': 'خالد', 'ਸਈਦ': 'سعید',
+    'ਹਬੀਬ': 'حبیب', 'ਰਸ਼ੀਦ': 'رشید', 'ਅਬਦੁੱਲ੍ਹਾ': 'عبداللہ',
+    'ਗ਼ੁਲਾਮ': 'غلام', 'ਮੁਸਤਫ਼ਾ': 'مصطفیٰ', 'ਮੁਰਤਜ਼ਾ': 'مرتضیٰ',
+    'ਹਮਜ਼ਾ': 'حمزہ', 'ਜ਼ੁਬੈਰ': 'زبیر', 'ਅੱਬਾਸ': 'عباس',
+    'ਹਾਸ਼ਿਮ': 'ہاشم', 'ਕਾਸਿਮ': 'قاسم', 'ਨਾਸਿਰ': 'ناصر',
+    'ਆਸਿਫ਼': 'آصف', 'ਆਰਿਫ਼': 'عارف', 'ਸਾਦਿਕ਼': 'صادق',
+    'ਫ਼ਾਰੂਕ਼': 'فاروق', 'ਸਿੱਦੀਕ਼': 'صدیق', 'ਵਲੀਦ': 'ولید',
+    'ਅੱਲ੍ਹਾ': 'اللہ', 'ਮੁਹੱਬਤ': 'محبت'
+  };
+
   function gurmukhiToShahmukhi(text) {
+    var s = String(text == null ? '' : text);
+    return s.split(/(\s+)/).map(function (part) {
+      if (!part || /^\s+$/.test(part)) return part;
+      var m = part.match(/^([^\u0A00-\u0A7F]*)([\u0A00-\u0A7F]+)([^\u0A00-\u0A7F]*)$/);
+      if (!m) return gurmukhiTextToShahmukhi(part);
+      return m[1] + (G_OVERRIDES[m[2]] || gurmukhiTextToShahmukhi(m[2])) + m[3];
+    }).join('');
+  }
+
+  function gurmukhiTextToShahmukhi(text) {
     var s = String(text == null ? '' : text);
     var out = '', i = 0, prevMatra = '', prevWasLetter = false;
     function emit(t) { out += t; }
@@ -61,6 +92,14 @@
         continue;
       }
       if (ch === 'ੰ' || ch === 'ਂ' || ch === 'ਁ') { /* tippi / bindi */
+        /* tippi before ਮ/ਨ = geminated nasal, not ن:
+         * ਕੰਮ -> کمّ, ਸੰਨ -> سنّ, ਹਿੰਮਤ -> ہِمّت (addak is not
+         * used with ਮ/ਨ; tippi does that job). Before other
+         * consonants it stays a nasal: ਸੰਗ -> سنگ, ਅੰਬ -> انب. */
+        if (ch === 'ੰ' && (next === 'ਮ' || next === 'ਨ')) {
+          emit(G_CONS[next] + 'ّ');
+          i += 2; prevMatra = ''; prevWasLetter = true; continue;
+        }
         if (!isGCons(next) && prevMatra === 'ੈ')
           out = out.slice(0, -1) + 'ی'; /* ਮੈਂ -> میں, ਹੈਂ -> ہیں */
         emit(isGCons(next) ? 'ن' : 'ں');
@@ -143,6 +182,20 @@
     'ہوا': 'ਹਵਾ', 'دوائی': 'ਦਵਾਈ', 'جوان': 'ਜਵਾਨ', 'سوال': 'ਸਵਾਲ',
     'جواب': 'ਜਵਾਬ', 'قرآن': 'ਕੁਰਆਨ', 'پیار': 'ਪਿਆਰ', 'پیا': 'ਪੀਆ',
     'محبت': 'ਮੁਹੱਬਤ', 'اللہ': 'ਅੱਲ੍ਹਾ', 'محمد': 'ਮੁਹੰਮਦ',
+    'طلحہ': 'ਤਲਹਹ', 'گوہر': 'ਗੋਹਰ', 'احمد': 'ਅਹਿਮਦ',
+    'رحمان': 'ਰਹਿਮਾਨ', 'محمود': 'ਮਹਿਮੂਦ', 'حسن': 'ਹਸਨ',
+    'حسین': 'ਹੁਸੈਨ', 'علی': 'ਅਲੀ', 'عمر': 'ਉਮਰ',
+    'عثمان': 'ਉਸਮਾਨ', 'فاطمہ': 'ਫ਼ਾਤਿਮਾ', 'عائشہ': 'ਆਇਸ਼ਾ',
+    'خدیجہ': 'ਖ਼ਦੀਜਾ', 'مریم': 'ਮਰੀਅਮ', 'یوسف': 'ਯੂਸਫ਼',
+    'ابراہیم': 'ਇਬਰਾਹੀਮ', 'اسماعیل': 'ਇਸਮਾਈਲ', 'موسیٰ': 'ਮੂਸਾ',
+    'عیسیٰ': 'ਈਸਾ', 'طاہر': 'ਤਾਹਿਰ', 'طارق': 'ਤਾਰਿਕ਼',
+    'صالح': 'ਸਾਲਿਹ', 'خالد': 'ਖ਼ਾਲਿਦ', 'سعید': 'ਸਈਦ',
+    'حبیب': 'ਹਬੀਬ', 'رشید': 'ਰਸ਼ੀਦ', 'عبداللہ': 'ਅਬਦੁੱਲ੍ਹਾ',
+    'غلام': 'ਗ਼ੁਲਾਮ', 'مصطفیٰ': 'ਮੁਸਤਫ਼ਾ', 'مرتضیٰ': 'ਮੁਰਤਜ਼ਾ',
+    'حمزہ': 'ਹਮਜ਼ਾ', 'زبیر': 'ਜ਼ੁਬੈਰ', 'عباس': 'ਅੱਬਾਸ',
+    'ہاشم': 'ਹਾਸ਼ਿਮ', 'قاسم': 'ਕਾਸਿਮ', 'ناصر': 'ਨਾਸਿਰ',
+    'آصف': 'ਆਸਿਫ਼', 'عارف': 'ਆਰਿਫ਼', 'صادق': 'ਸਾਦਿਕ਼',
+    'فاروق': 'ਫ਼ਾਰੂਕ਼', 'صدیق': 'ਸਿੱਦੀਕ਼', 'ولید': 'ਵਲੀਦ',
     'انہاں': 'ਉਨ੍ਹਾਂ', 'ایہہ': 'ਇਹ', 'اوہ': 'ਉਹ', 'ایہ': 'ਇਹ',
     'نہیں': 'ਨਹੀਂ', 'ہیں': 'ਹੈਂ', 'میں': 'ਮੈਂ', 'کیوں': 'ਕਿਉਂ',
     'کیا': 'ਕਿਆ', 'گیا': 'ਗਿਆ', 'دنیا': 'ਦੁਨੀਆ', 'پانی': 'ਪਾਣੀ',
@@ -184,9 +237,11 @@
       var ch = s[i], next = s[i + 1] || '', next2 = s[i + 2] || '';
       var atStart = units.length === 0;
       if (S_DIGITS[ch]) { units.push(S_DIGITS[ch]); i++; continue; }
-      if (ch === 'ّ') { /* shadda -> addak before previous consonant */
-        if (units.length >= 2) units.splice(units.length - 1, 0, 'ੱ');
-        else if (units.length === 1) units.unshift('ੱ');
+      if (ch === 'ّ') { /* shadda -> addak before previous consonant;
+                           on ਮ/ਨ Gurmukhi uses tippi, not addak */
+        var gem = (lastUnit() === 'ਮ' || lastUnit() === 'ਨ') ? 'ੰ' : 'ੱ';
+        if (units.length >= 2) units.splice(units.length - 1, 0, gem);
+        else if (units.length === 1) units.unshift(gem);
         i++; continue;
       }
       if (ch === 'َ') { i++; continue; }              /* zabar: inherent */
