@@ -82,3 +82,14 @@ select.tool-input { max-width: 100%; }
   .glossary-term b { flex: none; }
   .glossary-term span { width: 100%; }
 }
+
+/* Lipi badal (Gurmukhi <-> Shahmukhi converter) */
+.lipi-area {
+  width: 100%; box-sizing: border-box; font: inherit; line-height: 2.1;
+  padding: 8px 12px; border-radius: 10px; margin: 4px 0 10px;
+  border: 1px solid var(--border); background: var(--box-bg);
+  color: var(--text); resize: vertical;
+}
+.lipi-area[dir="rtl"] { direction: rtl; text-align: right; }
+.lipi-area[dir="ltr"] { direction: ltr; text-align: left; unicode-bidi: isolate; }
+.lipi-area:focus { outline: 2px solid var(--accent); outline-offset: 1px; }

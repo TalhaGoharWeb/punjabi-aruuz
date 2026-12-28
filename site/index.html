@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>پنجابی عروض — تقطیع، چھند، قوافی، اصلاح، لغت</title>
+<title>پنجابی عروض — تقطیع، چھند، قوافی، اصلاح، لغت، لپی بدل</title>
 <meta name="description" content="پنجابی (شاہ مکھی) شاعری کی تقطیع اور ماترا گنتی کی جانچ کے لیے آزمائشی ویب سائٹ۔">
 <link rel="preload" href="fonts/NafeesNastaleeq.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=20261228rtl">
-<link rel="stylesheet" href="tools.css?v=20261228rtl">
+<link rel="stylesheet" href="tools.css?v=20261228lipi">
 </head>
 <body>
 <header class="top">
@@ -15,7 +15,7 @@
     <h1>پنجابی عروض</h1>
     <button id="themeBtn" type="button" class="ghost-btn" aria-label="روشنی / اندھیرا بدلیں">☾</button>
   </div>
-  <p class="note">تقطیع، چھند، قوافی، اصلاح تے لغت — پنجابی شاعری دے اوزار۔ اندازے آلے لفظاں اتے نشان لگا اے۔</p>
+  <p class="note">تقطیع، چھند، قوافی، اصلاح، لغت تے لپی بدل — پنجابی شاعری دے اوزار۔ اندازے آلے لفظاں اتے نشان لگا اے۔</p>
   <p class="note small">ایہہ وزن لغت ہن 63,057 اندراجاں دی اے۔ ایہناں وچوں لگ بھگ 54 ہزار اندراج مشینی طور تے کڈھے گئے نیں (گرمکھی ہجے، بھائی مایا سنگھ 1895 دے تلفظ، وکی ڈیٹا تے اردو سانجھے لفظاں توں) تے ہر اجیہے اندراج اتے اوہدا ماخذ تے اندازاً درستگی (80 توں 94 فیصد) لکھی اے۔ ایہہ اندراج تصدیق شدہ نہیں؛ تصدیق شدہ تے صارف دے مصدقہ لفظ (جیویں بلھا، خاک) ہمیشہ اگے رہندے نیں۔ کسے لفظ دا وزن غلط لگے تاں ہجے اتے کلک کر کے آپ بدل لوو۔</p>
   <p class="note small">فی الحال صرف پنجابی (ماجھی) ہے؛ سرائیکی شامل نہیں۔
     <a href="guide.html">پنجابی عروض تے چھند — علمی کتابچہ پڑھو</a></p>
@@ -29,6 +29,7 @@
     <button type="button" class="hub-card" data-tool="islaah"><span class="hub-title">اصلاح</span><span class="hub-desc">کلام دے عیب ویکھو</span></button>
     <button type="button" class="hub-card" data-tool="lughat"><span class="hub-title">لغت</span><span class="hub-desc">لفظ دا وزن تے معنی ویکھو</span></button>
     <button type="button" class="hub-card" data-tool="istilahat"><span class="hub-title">اصطلاحات</span><span class="hub-desc">اوکھے لفظاں دے آسان مطلب</span></button>
+    <button type="button" class="hub-card" data-tool="lipi"><span class="hub-title">لپی بدل</span><span class="hub-desc">گرمکھی ↔ شاہ مکھی</span></button>
     <a class="hub-card" href="guide.html"><span class="hub-title">کتابچہ</span><span class="hub-desc">علمی کتابچہ پڑھو</span></a>
   </nav>
 
@@ -39,6 +40,7 @@
     <button type="button" class="tab" data-mode="islaah" role="tab" aria-selected="false">اصلاح</button>
     <button type="button" class="tab" data-mode="lughat" role="tab" aria-selected="false">لغت</button>
     <button type="button" class="tab" data-mode="istilahat" role="tab" aria-selected="false">اصطلاحات</button>
+    <button type="button" class="tab" data-mode="lipi" role="tab" aria-selected="false">لپی بدل</button>
   </nav>
 
   <section class="panel" id="formPanel" hidden>
@@ -107,6 +109,28 @@
     <div id="istilahatResults" aria-live="polite"></div>
   </section>
 
+  <section class="panel" id="lipiPanel" hidden>
+    <h2>لپی بدل — گرمکھی ↔ شاہ مکھی</h2>
+    <p class="note small">لپی لکھن دے حرفاں دا نظام اے۔ گرمکھی بھارتی پنجاب وچ ورتی جاندی اے تے شاہ مکھی پاکستانی پنجاب وچ، بولی اکو پنجابی اے۔ اک پاسے لکھو، دوجے پاسے آپے بدل جاوے گا۔</p>
+    <div class="tool-input-row">
+      <button id="lipiDirBtn" type="button" class="main-btn">سمت بدلو: ہن شاہ مکھی توں گرمکھی</button>
+      <button id="lipiSampleBtn" type="button" class="ghost-btn">مثال لکھو</button>
+      <button id="lipiClearBtn" type="button" class="ghost-btn">صاف کرو</button>
+    </div>
+    <label for="lipiInput"><span id="lipiInLabel">گرمکھی</span>
+      <span class="hint">(<bdi dir="ltr" id="lipiInCount">0</bdi> حرف)</span></label>
+    <textarea id="lipiInput" class="lipi-area" rows="5" dir="ltr" lang="pa"
+      placeholder="ایتھے گرمکھی لکھو…"></textarea>
+    <label for="lipiOutput"><span id="lipiOutLabel">شاہ مکھی</span>
+      <span class="hint">(<bdi dir="ltr" id="lipiOutCount">0</bdi> حرف)</span></label>
+    <textarea id="lipiOutput" class="lipi-area" rows="5" dir="rtl" lang="pnb"
+      readonly placeholder="نتیجہ ایتھے آوے گا"></textarea>
+    <div class="input-actions">
+      <button id="lipiCopyBtn" type="button" class="main-btn">نتیجہ نقل کرو</button>
+    </div>
+    <p class="note small">اک گل یاد رکھو: شاہ مکھی توں گرمکھی وچ کجھ آوازاں صاف نہیں پتا لگدیاں۔ و کدی او تے کدی اوو ہوندا اے، ادھک تے چھوٹیاں آوازاں اکثر لکھیاں نہیں جاندیاں، تے عربی والے حرف (ث، ص، ض، ط، ظ، ح، ع، ق، ف) گرمکھی وچ نیڑے دی آواز نال لکھے جاندے نیں۔ لغت وچ ملن آلے لفظاں دی شکل لغت توں لئی جاندی اے، باقی اندازے نال اے، اس لئی نتیجہ اک وار ویکھ لیا کرو۔</p>
+  </section>
+
   <section class="panel" id="samplesPanel">
     <h2>مثالی کلام — پورا کلام</h2>
     <p class="note small">ہر کارڈ وچ پورا کلام اے، سارے مصرعے اکٹھے۔ «سارے مصرعےآں دا وزن ویکھو» نال ہر مصرعے دی گنتی اوتھے ای کھل جاندی اے؛ «اصلاح وچ کھولو» نال پورا کلام اصلاح وچ آ جاندا اے۔ متن مطبوعہ ایڈیشن نال مکمل جانچیا نہیں گیا۔</p>
@@ -131,7 +155,8 @@
 <script src="../engine/punjabi-aruuz.js?v=20261228rtl"></script>
 <script src="../reports/corpus-summary.js" onerror="window.__paSummaryMissing=true"></script>
 <script src="glossary.js?v=20261228rtl"></script>
-<script src="tools.js?v=20261228rtl"></script>
+<script src="tools.js?v=20261228lipi"></script>
+<script src="lipi.js?v=20261228lipi"></script>
 <script src="site.js?v=20261228rtl"></script>
 </body>
 </html>

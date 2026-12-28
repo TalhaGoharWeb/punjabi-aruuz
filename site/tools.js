@@ -332,7 +332,8 @@
 
   /* ---------- tool switching ---------- */
   var TOOL_PANELS = { qawafi: 'qawafiPanel', islaah: 'islaahPanel',
-                      lughat: 'lughatPanel', istilahat: 'istilahatPanel' };
+                      lughat: 'lughatPanel', istilahat: 'istilahatPanel',
+                      lipi: 'lipiPanel' };
   function showTool(name) {
     var isTool = !!TOOL_PANELS[name];
     ['inputPanel', 'results', 'samplesPanel', 'summaryPanel'].forEach(
