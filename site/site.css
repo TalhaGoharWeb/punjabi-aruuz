@@ -19,6 +19,14 @@
   font-display: swap;
 }
 @font-face {
+  font-family: "Noto Nastaliq Urdu";
+  src: url("fonts/NotoNastaliqUrdu-Full.woff2") format("woff2"),
+       url("https://punjabi-aruuz.pages.dev/site/fonts/NotoNastaliqUrdu-Full.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
   font-family: "Nafees Nastaleeq";
   src: url("fonts/NafeesNastaleeq.woff2") format("woff2");
   font-weight: normal;
@@ -422,4 +430,17 @@ html, body, main, header, footer, section, nav, .panel, .result-card,
 input, select, textarea { direction: rtl; text-align: right; }
 input[dir="ltr"], .pattern, .ex-digits, .h-w, .ex-h-w {
   direction: ltr; unicode-bidi: isolate;
+}
+
+/* ݨ words: Jameel/Nafees lack U+0768; per-glyph fallback cuts the join
+   and the word looks torn. Textareas/inputs cannot hold spans, so they
+   use Noto Nastaliq Urdu (every letter present) first. Rendered words
+   with such letters are wrapped by noon.js in .noon-word. */
+textarea, input, select, .tool-input, .lipi-area {
+  font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq",
+    "Nafees Nastaleeq", serif;
+}
+.noon-word {
+  font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq",
+    "Nafees Nastaleeq", serif;
 }
