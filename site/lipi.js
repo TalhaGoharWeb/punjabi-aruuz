@@ -86,7 +86,11 @@
         prevMatra = ''; prevWasLetter = true; continue;
       }
       if (G_MATRA[ch]) {
-        emit(G_MATRA[ch]); prevMatra = ch; prevWasLetter = true; i++; continue;
+        /* ਤੇਰੀ/ਤੇਰੇ -> تیری/تیرے: e-matra before ر + ی/ے is ی, not ے */
+        if (ch === 'ੇ' && next === 'ਰ' &&
+            (s[i + 2] === 'ੀ' || s[i + 2] === 'ੇ')) emit('ی');
+        else emit(G_MATRA[ch]);
+        prevMatra = ch; prevWasLetter = true; i++; continue;
       }
       if (G_VOWEL_START[ch]) {
         /* ਇਆ / ਈਆ glide: ਗਿਆ -> گیا, ਹੋਇਆ -> ہوئیا */
