@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pnb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پنجابی عروض — تقطیع، چھند، قوافی، اصلاح، لغت</title>
+<meta name="description" content="پنجابی (شاہ مکھی) شاعری کی تقطیع اور ماترا گنتی کی جانچ کے لیے آزمائشی ویب سائٹ۔">
+<link rel="preload" href="fonts/NafeesNastaleeq.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=20261228rtl">
+<link rel="stylesheet" href="tools.css?v=20261228rtl">
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <h1>پنجابی عروض</h1>
+    <button id="themeBtn" type="button" class="ghost-btn" aria-label="روشنی / اندھیرا بدلیں">☾</button>
+  </div>
+  <p class="note">تقطیع، چھند، قوافی، اصلاح تے لغت — پنجابی شاعری دے اوزار۔ اندازے آلے لفظاں اتے نشان لگا اے۔</p>
+  <p class="note small">ایہہ وزن لغت ہن 63,057 اندراجاں دی اے۔ ایہناں وچوں لگ بھگ 54 ہزار اندراج مشینی طور تے کڈھے گئے نیں (گرمکھی ہجے، بھائی مایا سنگھ 1895 دے تلفظ، وکی ڈیٹا تے اردو سانجھے لفظاں توں) تے ہر اجیہے اندراج اتے اوہدا ماخذ تے اندازاً درستگی (80 توں 94 فیصد) لکھی اے۔ ایہہ اندراج تصدیق شدہ نہیں؛ تصدیق شدہ تے صارف دے مصدقہ لفظ (جیویں بلھا، خاک) ہمیشہ اگے رہندے نیں۔ کسے لفظ دا وزن غلط لگے تاں ہجے اتے کلک کر کے آپ بدل لوو۔</p>
+  <p class="note small">فی الحال صرف پنجابی (ماجھی) ہے؛ سرائیکی شامل نہیں۔
+    <a href="guide.html">پنجابی عروض تے چھند — علمی کتابچہ پڑھو</a></p>
+</header>
+
+<main>
+  <nav class="hub" aria-label="اوزار چنو">
+    <button type="button" class="hub-card active" data-tool="ghazal"><span class="hub-title">تقطیع</span><span class="hub-desc">غزل دی بحر تے وزن</span></button>
+    <button type="button" class="hub-card" data-tool="chhand"><span class="hub-title">چھند</span><span class="hub-desc">32 صورتاں دی گنتی</span></button>
+    <button type="button" class="hub-card" data-tool="qawafi"><span class="hub-title">قوافی</span><span class="hub-desc">ہم قافیہ لفظ لبھو</span></button>
+    <button type="button" class="hub-card" data-tool="islaah"><span class="hub-title">اصلاح</span><span class="hub-desc">کلام دے عیب ویکھو</span></button>
+    <button type="button" class="hub-card" data-tool="lughat"><span class="hub-title">لغت</span><span class="hub-desc">لفظ دا وزن تے معنی ویکھو</span></button>
+    <button type="button" class="hub-card" data-tool="istilahat"><span class="hub-title">اصطلاحات</span><span class="hub-desc">اوکھے لفظاں دے آسان مطلب</span></button>
+    <a class="hub-card" href="guide.html"><span class="hub-title">کتابچہ</span><span class="hub-desc">علمی کتابچہ پڑھو</span></a>
+  </nav>
+
+  <nav class="tabs" role="tablist" aria-label="طریقہ چنیں">
+    <button type="button" class="tab active" data-mode="ghazal" role="tab" aria-selected="true">تقطیع</button>
+    <button type="button" class="tab" data-mode="chhand" role="tab" aria-selected="false">چھند</button>
+    <button type="button" class="tab" data-mode="qawafi" role="tab" aria-selected="false">قوافی</button>
+    <button type="button" class="tab" data-mode="islaah" role="tab" aria-selected="false">اصلاح</button>
+    <button type="button" class="tab" data-mode="lughat" role="tab" aria-selected="false">لغت</button>
+    <button type="button" class="tab" data-mode="istilahat" role="tab" aria-selected="false">اصطلاحات</button>
+  </nav>
+
+  <section class="panel" id="formPanel" hidden>
+    <h2>چھند چنیں</h2>
+    <p class="note small">چھند شعر دی مقرر تول والی صورت اے۔ ماترک وچ ماترے گنے جاندے نیں، ورنک وچ حرف۔ وسرام مصرعے دے اندر دا ٹھہراؤ اے۔</p>
+    <div id="formList" class="filters"></div>
+    <p class="note small" id="formNote"></p>
+  </section>
+
+  <section class="panel input-panel" id="inputPanel">
+    <label for="misraInput">مصرع لکھیں <span class="hint">(ہر سطر ایک مصرع)</span></label>
+    <textarea id="misraInput" rows="3" dir="rtl" lang="ur"
+      placeholder="مثلاً: بلھے نوں سمجھاون آئیاں بھیناں تے بھرجائیاں"></textarea>
+    <div class="input-actions">
+      <button id="analyzeBtn" type="button" class="main-btn">جانچیں</button>
+      <button id="resetBtn" type="button" class="ghost-btn" hidden>میری تبدیلیاں ختم کریں</button>
+    </div>
+    <p class="note small">تقطیع مصرعے نوں ہجیاں وچ ونڈ کے وزن لکھن نوں کہندے نیں۔ چھوٹی آواز لگھو (1)، لمبی آواز گرو (2)۔</p>
+    <p class="legend" id="legend">نقطوں والی لکیر اور «اندازہ» کا نشان = وزن اندازے سے ہے۔
+      کسی ہجے پر کلک کریں تو اس کا وزن <span dir="ltr">1</span> اور <span dir="ltr">2</span> کے درمیان بدل جائے گا، اور بحر کا ملان دوبارہ ہوگا۔</p>
+  </section>
+
+  <section id="results" aria-live="polite"></section>
+
+  <section class="panel" id="qawafiPanel" hidden>
+    <h2>قوافی — ہم قافیہ لفظ</h2>
+    <p class="note small">قافیہ مصرعیاں دے اخیر دی ملدی آواز اے۔ اک لفظ لکھو، اوہدے قافیے آلے لفظ وزن دے حساب نال گروپاں وچ ملن گے۔ مشینی اندراجاں اتے «مشینی» لکھیا اے، اوہ تصدیق شدہ نہیں۔</p>
+    <div class="tool-input-row">
+      <input id="qawafiInput" class="tool-input grow" type="text" dir="rtl" lang="pnb" placeholder="مثلاً: دل، کتاب، میاں">
+      <input id="qawafiWazan" class="tool-input wazan" type="text" dir="ltr" inputmode="numeric" placeholder="وزن 22">
+      <button id="qawafiBtn" type="button" class="main-btn">لبھو</button>
+    </div>
+    <label class="check-label"><input id="qawafiByEnding" type="checkbox"> آخری حرفاں نال لبھو (لفظ دے اخیر آلے حرف لکھو)</label>
+    <div id="qawafiResults" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" id="islaahPanel" hidden>
+    <h2>اصلاح — کلام دے عیب</h2>
+    <p class="note small">اپنی غزل یا کلام لکھو، ہر سطر اک مصرع۔ وزن، قافیہ، ردیف، شکستِ ناروا (وسرام دا لفظ وچکار پے جانا) تے املا دے عیب سادہ لفظاں وچ دسے جان گے۔ صرف لبھے ہوئے عیب وکھائے جاندے نیں۔</p>
+    <div class="tool-input-row">
+      <select id="islaahForm" class="tool-input" aria-label="صورت چنو"></select>
+    </div>
+    <textarea id="islaahInput" rows="6" dir="rtl" lang="pnb" placeholder="ایتھے اپنا کلام لکھو، ہر سطر اک مصرع"></textarea>
+    <div class="input-actions">
+      <button id="islaahBtn" type="button" class="main-btn">اصلاح ویکھو</button>
+    </div>
+    <div id="islaahResults" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" id="lughatPanel" hidden>
+    <h2>لغت — لفظ دا وزن تے معنی</h2>
+    <p class="note small">ایس لغت وچ <bdi dir="ltr" id="lughatCount"></bdi> وزن اندراج نیں، لگ بھگ 54 ہزار مشینی، ہر اندراج اتے ماخذ تے اندازاً درستگی لکھی اے۔ معنی <b>اردو پنجابی لغت</b> (ارشاد احمد، مرکزی اردو بورڈ لاہور، 1974) توں OCR نال کڈھے گئے نیں: مدخل اردو، معنی پنجابی۔ اردو لفظ لکھو یا پنجابی معنی دا لفظ، دونویں طرح لبھ سکدا اے۔ OCR غلطی ممکن اے۔</p>
+    <div class="tool-input-row">
+      <input id="lughatInput" class="tool-input grow" type="text" dir="rtl" lang="pnb" placeholder="اردو یا پنجابی لفظ لکھو، مثلاً: کتاب، بلھا، موت">
+      <button id="lughatBtn" type="button" class="main-btn">لبھو</button>
+    </div>
+    <div id="lughatResults" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" id="istilahatPanel" hidden>
+    <h2>اصطلاحات — اوکھے لفظاں دے آسان مطلب</h2>
+    <p class="note small">چھلھ والی پڑھت، ورن، ماترک، ورنک تے ہور اوکھیاں اصطلاحات دی آسان تعریف، مثال سمیت۔ لفظ لکھ کے لبھو وی سکدے او۔ ایہو تعریفاں کتابچے دے باب 17 وچ وی نیں۔</p>
+    <div class="tool-input-row">
+      <input id="istilahatInput" class="tool-input grow" type="text" dir="rtl" lang="pnb" placeholder="اصطلاح لبھو، مثلاً: چھلھ، ورنک، وسرام">
+    </div>
+    <div id="istilahatResults" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" id="samplesPanel">
+    <h2>مثالی کلام — پورا کلام</h2>
+    <p class="note small">ہر کارڈ وچ پورا کلام اے، سارے مصرعے اکٹھے۔ «سارے مصرعےآں دا وزن ویکھو» نال ہر مصرعے دی گنتی اوتھے ای کھل جاندی اے؛ «اصلاح وچ کھولو» نال پورا کلام اصلاح وچ آ جاندا اے۔ متن مطبوعہ ایڈیشن نال مکمل جانچیا نہیں گیا۔</p>
+    <div id="sampleFilters" class="filters"></div>
+    <div id="sampleList" class="samples"></div>
+    <button id="moreSamplesBtn" type="button" class="ghost-btn" hidden>اور دکھائیں</button>
+  </section>
+
+  <section class="panel" id="summaryPanel" hidden>
+    <h2>ذخیرے کی جانچ کا خلاصہ</h2>
+    <div id="summaryBody"></div>
+  </section>
+</main>
+
+<footer>
+  <p>لفظوں کا ڈیٹا: <bdi dir="ltr">Wiktionary</bdi> (<bdi dir="ltr">Kaikki</bdi> کے ذریعے)، <bdi dir="ltr">CC BY-SA</bdi>۔ مثالیں: <bdi dir="ltr">punjabii.net</bdi>، عوامی ملکیت، ماخذ ہر مثال کے ساتھ۔</p>
+  <p>چھند کے اصول: جاوید صادق کے مضمون «چھندا بندی (پنجابی عروض)» ، 27 دسمبر 2026 کی تحقیق اور اسی دن پڑھی گئی کتابوں سے، اپنے الفاظ میں؛ ہر صورت کا ماخذ اس کے نوٹ میں ہے اور اختلاف چھپایا نہیں گیا۔ تفصیل <a href="guide.html">علمی کتابچے</a> وچ اے۔ قافیے کی جانچ اندازے سے ہے۔</p>
+  <p>فونٹ: نفیس نستعلیق (<bdi dir="ltr">CRULP</bdi>)۔ یہ جانچ کے لیے ہے، حتمی تقطیع نہیں۔</p>
+</footer>
+
+<script src="../data/corpus.js?v=20261228rtl"></script>
+<script src="../engine/punjabi-aruuz.js?v=20261228rtl"></script>
+<script src="../reports/corpus-summary.js" onerror="window.__paSummaryMissing=true"></script>
+<script src="glossary.js?v=20261228rtl"></script>
+<script src="tools.js?v=20261228rtl"></script>
+<script src="site.js?v=20261228rtl"></script>
+</body>
+</html>

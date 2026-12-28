@@ -1,0 +1,84 @@
+/* Nigaarish-style tool hub + qawafi / islaah / lughat panels.
+   Uses the same theme variables as site.css (light/dark). */
+.hub {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 8px; margin-top: 14px;
+}
+.hub-card {
+  font: inherit; cursor: pointer; text-align: center;
+  padding: 8px 6px 6px; border-radius: 12px; line-height: 1.8;
+  border: 1px solid var(--border); background: var(--panel);
+  color: var(--text); box-shadow: var(--shadow);
+}
+.hub-card .hub-title {
+  display: block; font-size: 1.12rem; font-weight: bold;
+  color: var(--accent); line-height: 1.9;
+}
+.hub-card .hub-desc {
+  display: block; font-size: .78rem; color: var(--muted); line-height: 1.8;
+}
+.hub-card.active { background: var(--accent-soft); border-color: var(--accent); }
+a.hub-card { text-decoration: none; }
+@media (max-width: 480px) {
+  .hub { grid-template-columns: repeat(2, 1fr); }
+  .hub-card .hub-title { font-size: 1.02rem; }
+}
+
+.tool-input-row {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  margin-top: 6px;
+}
+.tool-input {
+  direction: rtl; text-align: right;
+  font: inherit; line-height: 2; padding: 4px 12px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--box-bg);
+  color: var(--text); min-width: 0;
+}
+.tool-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tool-input.grow { flex: 1 1 180px; }
+.tool-input.wazan { width: 110px; text-align: center; direction: ltr; unicode-bidi: isolate; }
+select.tool-input { max-width: 100%; }
+.check-label {
+  display: inline-flex; gap: 6px; align-items: center;
+  font-size: .9rem; color: var(--muted); cursor: pointer;
+}
+
+.qawafi-group { margin-top: 12px; direction: rtl; text-align: right; }
+.qawafi-wazan { color: var(--accent); font-weight: bold; line-height: 2; }
+.qawafi-words { display: flex; flex-wrap: wrap; gap: 6px; }
+.qawafi-word {
+  font: inherit; cursor: pointer; line-height: 1.9;
+  padding: 2px 14px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--box-bg);
+  color: var(--text); font-size: 1.02rem;
+}
+.qawafi-word:hover { border-color: var(--accent); }
+.machine-mark { font-size: .68rem; color: var(--guess); }
+
+.lughat-card .misra-text { font-size: 1.3rem; }
+.lughat-form { color: var(--muted); font-size: 1rem; }
+.defect { color: var(--guess); line-height: 2; }
+
+.glossary-group { margin-top: 14px; direction: rtl; text-align: right; }
+.glossary-group h3 {
+  color: var(--accent); line-height: 2; margin: 0 0 4px;
+  direction: rtl; text-align: right;
+}
+.glossary-term {
+  display: flex; gap: 10px; align-items: baseline;
+  direction: rtl; text-align: right;
+  padding: 6px 2px; border-top: 1px solid var(--border); line-height: 2;
+}
+.glossary-term b {
+  flex: 0 0 128px; color: var(--accent);
+  direction: rtl; text-align: right;
+}
+.glossary-term span {
+  flex: 1; min-width: 0;
+  direction: rtl; text-align: right; unicode-bidi: plaintext;
+}
+@media (max-width: 480px) {
+  .glossary-term { flex-direction: column; align-items: stretch; gap: 0; }
+  .glossary-term b { flex: none; }
+  .glossary-term span { width: 100%; }
+}
