@@ -2,7 +2,7 @@
    Urdu font is self-hosted Nafees Nastaleeq (CRULP, redistribution permitted),
    so it loads the same on every phone/browser instead of depending on
    whatever Nastaliq the device happens to have. */
-/* Jameel Noori Nastaleeq: primary font, bundled on the site owner's
+/* Jameel Noori Nastaleeq: fallback font, bundled on the site owner's
    stated licence (28 Dec 2026, scoped to this site; see SOURCES.md).
    local() first so devices with Jameel installed skip the download;
    subset woff2 (used letters + Urdu alphabet) otherwise. Note: Jameel
@@ -92,8 +92,14 @@ body {
   padding: 14px 14px 28px;
   background: var(--bg);
   color: var(--text);
-  font-family: "Jameel Noori Nastaleeq", "Nafees Nastaleeq",
-    "Noto Nastaliq Urdu", "Gulzar",
+  /* Noto first for ALL Shahmukhi display text (29 Dec 2026 screenshot:
+     Farid shalok cards torn in Jameel — final hamza+zer کوءِ ہوءِ پاءِ,
+     ھ combos سبھ کجھ, diacritics). Jameel/Nafees lack ݨ and shape
+     hamza/diacritic joins badly on the phone; embedded Noto Nastaliq
+     Urdu covers every letter and joins whole words. Jameel (owner
+     licence, this site) stays as fallback after it. */
+  font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq",
+    "Nafees Nastaleeq", "Gulzar",
     "Urdu Typesetting", serif;
   font-size: 17px;
   line-height: 2;
