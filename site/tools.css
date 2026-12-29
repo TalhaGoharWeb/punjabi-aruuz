@@ -30,7 +30,7 @@ a.hub-card { text-decoration: none; }
 }
 .tool-input {
   direction: rtl; text-align: right;
-  font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Nafees Nastaleeq", serif;
+  font-family: "Noto Nastaliq Urdu", "Urdu Typesetting", serif;
   font-size: 1rem; line-height: 2; padding: 4px 12px; border-radius: 10px;
   border: 1px solid var(--border); background: var(--box-bg);
   color: var(--text); min-width: 0;
@@ -87,7 +87,7 @@ select.tool-input { max-width: 100%; }
 /* Lipi badal (Gurmukhi <-> Shahmukhi converter) */
 .lipi-area {
   width: 100%; box-sizing: border-box; line-height: 2.1;
-  font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Nafees Nastaleeq", serif;
+  font-family: "Noto Nastaliq Urdu", "Urdu Typesetting", serif;
   font-size: 1rem;
   padding: 8px 12px; border-radius: 10px; margin: 4px 0 10px;
   border: 1px solid var(--border); background: var(--box-bg);

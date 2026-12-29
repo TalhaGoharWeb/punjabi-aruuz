@@ -1,23 +1,8 @@
 /* Punjabi Aruuz testing site — plain CSS.
-   Urdu font is self-hosted Nafees Nastaleeq (CRULP, redistribution permitted),
-   so it loads the same on every phone/browser instead of depending on
-   whatever Nastaliq the device happens to have. */
-/* Jameel Noori Nastaleeq: fallback font, bundled on the site owner's
-   stated licence (28 Dec 2026, scoped to this site; see SOURCES.md).
-   local() first so devices with Jameel installed skip the download;
-   subset woff2 (used letters + Urdu alphabet) otherwise. Note: Jameel
-   itself also lacks ݨ (U+0768, cmap-checked 28 Dec 2026), so the Noto
-   subset fallback face under "Nafees Nastaleeq" below is still what
-   fixes سجّݨ ہُݨ بچݨا; Nafees stays next in the stack. */
-@font-face {
-  font-family: "Jameel Noori Nastaleeq";
-  src: local("Jameel Noori Nastaleeq"), local("JameelNooriNastaleeq"),
-       url("fonts/JameelNooriNastaleeq.woff2") format("woff2"),
-       url("https://punjabi-aruuz.pages.dev/site/fonts/JameelNooriNastaleeq.woff2") format("woff2");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
+   ALL Shahmukhi text is Noto Nastaliq Urdu only (user order 29 Dec 2026).
+   Other Nastaliq fonts lack ݨ (U+0768) and tear hamza/diacritic joins
+   on the phone (Farid shalok cards); embedded Noto covers every letter
+   and joins whole words. No per-word wrapping needed. */
 @font-face {
   font-family: "Noto Nastaliq Urdu";
   /* Embedded data URI first: the GitHub Pages mirror push route only
@@ -30,16 +15,6 @@
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: "Nafees Nastaleeq";
-  src: url("fonts/NafeesNastaleeq.woff2") format("woff2");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-/* Nafees/Jameel lack ݨ (U+0768) etc.; body stack falls through to the
-   embedded Noto face above for those glyphs, and noon.js wraps whole
-   ݨ-words in .noon-word so joins do not tear. */
 :root {
   --bg: #faf7f1;
   --panel: #ffffff;
@@ -92,15 +67,7 @@ body {
   padding: 14px 14px 28px;
   background: var(--bg);
   color: var(--text);
-  /* Noto first for ALL Shahmukhi display text (29 Dec 2026 screenshot:
-     Farid shalok cards torn in Jameel — final hamza+zer کوءِ ہوءِ پاءِ,
-     ھ combos سبھ کجھ, diacritics). Jameel/Nafees lack ݨ and shape
-     hamza/diacritic joins badly on the phone; embedded Noto Nastaliq
-     Urdu covers every letter and joins whole words. Jameel (owner
-     licence, this site) stays as fallback after it. */
-  font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq",
-    "Nafees Nastaleeq", "Gulzar",
-    "Urdu Typesetting", serif;
+  font-family: "Noto Nastaliq Urdu", "Urdu Typesetting", serif;
   font-size: 17px;
   line-height: 2;
 }
@@ -430,15 +397,7 @@ input[dir="ltr"], .pattern, .ex-digits, .h-w, .ex-h-w {
   direction: ltr; unicode-bidi: isolate;
 }
 
-/* ݨ words: Jameel/Nafees lack U+0768; per-glyph fallback cuts the join
-   and the word looks torn. Textareas/inputs cannot hold spans, so they
-   use Noto Nastaliq Urdu (every letter present) first. Rendered words
-   with such letters are wrapped by noon.js in .noon-word. */
+/* Form fields: same Noto-only stack as body. */
 textarea, input, select, .tool-input, .lipi-area {
-  font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq",
-    "Nafees Nastaleeq", serif;
-}
-.noon-word {
-  font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq",
-    "Nafees Nastaleeq", serif;
+  font-family: "Noto Nastaliq Urdu", "Urdu Typesetting", serif;
 }
